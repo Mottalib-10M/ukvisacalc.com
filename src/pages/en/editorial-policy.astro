@@ -4,9 +4,8 @@ import { route } from '../../i18n/routes';
 import { AUTHOR_NAME, REVIEW_CYCLE_MONTHS } from '../../data/site-config';
 const lang = 'en';
 ---
-<PageLayout title="Editorial policy of UK VisaCalc: sources, updates and corrections" description="How UK VisaCalc reads the Home Office fee tables and Immigration Rules, what it calculates itself, how it stays independent of law firms and advisers, and how errors are corrected." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+<PageLayout h1="Editorial policy" title="Editorial policy of UK VisaCalc: sources, updates and corrections" description="How UK VisaCalc reads the Home Office fee tables and Immigration Rules, what it calculates itself, how it stays independent of law firms and advisers, and how errors are corrected." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>Editorial policy</h1>
     <h2>Sources</h2>
     <p>Only primary sources: the Home Office fee tables, the Immigration Rules and their appendices, the GOV.UK guidance of each route, UKVI processing times, the Home Office caseworker guidance and the register of licensed sponsors. Articles, forums and other calculators are never used as a source of a figure. Each page lists the documents it relies on and the date they were read; the <a href={route('method', lang)}>method page</a> explains each calculation.</p>
     <h2>What is calculated, and what is not</h2>

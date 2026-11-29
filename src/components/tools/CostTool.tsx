@@ -40,7 +40,7 @@ export default function CostTool({ initialRoute = 'skilled-worker', initialWhere
   useEffect(() => { updateURL({ r: route, w: where, m: months, p: partner === 'yes' ? 'yes' : undefined, c: children || undefined, isl: isl === 'yes' ? 'yes' : undefined, pr: prio === 'none' ? undefined : prio }); }, [route, where, months, partner, children, isl, prio]);
   const fixed = FIXED[route];
   const changeRoute = (v: string) => { const x = v as CostRoute; setRoute(x); setMonths(FIXED[x]?.[0] ?? DEFAULT_MONTHS[x]); if (x === 'graduate') setWhere('inside'); if (x === 'fiance') setWhere('outside'); };
-  const monthLabel = (m: number) => (m === 0 ? 'not applicable' : m % 12 === 0 ? `${m / 12} year${m === 12 ? '' : 's'}` : m < 12 ? `${m} months` : `${Math.floor(m / 12)} years ${m % 12} months`);
+  const monthLabel = (m: number) => (m === 0 ? 'not applicable' : m % 12 === 0 ? `${m / 12} year${m === 12 ? '' : 's'}` : m < 12 ? `${m} month${m === 1 ? "" : "s"}` : `${Math.floor(m / 12)} year${m < 24 ? '' : 's'} ${m % 12} month${m % 12 === 1 ? '' : 's'}`);
   return (
     <Shell id={id} title={title} summary={`Total: ${gbp(r.total)} for ${r.people} ${r.people === 1 ? 'person' : 'people'}`}
       result={<>

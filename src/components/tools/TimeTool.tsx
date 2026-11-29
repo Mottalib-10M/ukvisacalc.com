@@ -25,7 +25,7 @@ export default function TimeTool({ initialRoute = 'skilled-worker', initialWhere
     <Shell id={id} title={title} summary={r.expected ? `Decision expected by ${longDate(r.expected)}` : r.standard}
       result={<>
         <p className="text-sm font-medium text-navy-700">Decision expected by</p>
-        <p className="tabular-nums mt-1 text-3xl font-bold text-navy-900">{r.expected ? longDate(r.expected) : '–'}</p>
+        <p className="tabular-nums mt-1 text-3xl font-bold text-navy-900">{r.expected ? longDate(r.expected) : 'No fixed date'}</p>
         <div className="mt-3"><Verdict ok={r.available ? true : null}>{r.available ? `UKVI service standard: ${r.standard}.` : `No standard: ${r.standard}.`}</Verdict></div>
         <table className="mt-3 w-full text-sm"><tbody className="divide-y divide-navy-200">
           {r.priority && <Row label="With priority (5 working days)" value={longDate(r.priority)} />}

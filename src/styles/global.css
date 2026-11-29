@@ -40,6 +40,7 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
   main :not(.overflow-x-auto) > table { display: block; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
+  .indice-defilement { margin: 0 0 .25rem; font-size: .8125rem; color: #475569; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
@@ -152,4 +153,6 @@ main [data-outil] div.overflow-x-auto:has(> button[role="tab"]) { flex-wrap: wra
 /* Simulateur à onglets : les onglets se posent sur le bandeau et la section du simulateur fait la carte (ni bande blanche sous le bandeau, ni section alternée grise) */
 main header[class^="mb-"] ~ [data-outil]:not(#x) astro-island > div:first-child { background: transparent !important; border-top: 0 !important; }
 main [data-outil] section:not(#x) { border-image-source: none; padding-block: 0; background: #fff; border-top: 6px solid #C8102E; }
+/* Fil d'Ariane posé dans le bandeau du titre (un <nav> dans <main header>) : il ne prend pas le fond ni le filet rouge de la barre du haut */
+main header nav[aria-label] { background: none !important; border-bottom: 0 !important; }
 /* === fin de la charte du pays === */

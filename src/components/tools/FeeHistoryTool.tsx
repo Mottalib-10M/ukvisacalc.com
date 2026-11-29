@@ -28,12 +28,14 @@ export default function FeeHistoryTool({ initial = 'sw-out-3', title = 'Home Off
         <svg viewBox={`0 0 ${h.length * 24} 90`} className="mt-3 h-24 w-full" role="img" aria-label={`Fee from ${gbp(first.amount)} to ${gbp(last.amount)}`}>
           {h.map((p, i) => { const bh = Math.max(2, (p.amount / max) * 80); return <rect key={p.date} x={i * 24 + 3} y={88 - bh} width={18} height={bh} rx={2} className="fill-accent-500" />; })}
         </svg>
-        <table className="mt-2 w-full text-sm"><tbody className="divide-y divide-navy-200">
-          {steps.map((p, i) => <Row key={p.date} label={i === 0 ? `From ${longDate(p.date)}` : `From ${longDate(p.date)}`} value={`${gbp(p.amount * n)}${i > 0 ? ` (+${formatPercent((p.amount - steps[i - 1].amount) / steps[i - 1].amount, 0)})` : ''}`} />)}
-        </tbody></table>
       </>}>
       <SelectField id={`${id}-f`} label="Fee" value={sid} onChange={setSid} options={HISTORY_SERIES.map((x) => ({ value: x.id, label: x.label }))} className="sm:col-span-2" />
       <NumberField id={`${id}-n`} label="Number of applicants" value={people} onChange={setPeople} max={10} />
+        <div className="sm:col-span-2" aria-live="polite">
+          <table className="w-full text-sm"><tbody className="divide-y divide-navy-200">
+          {steps.map((p, i) => <Row key={p.date} label={i === 0 ? `From ${longDate(p.date)}` : `From ${longDate(p.date)}`} value={`${gbp(p.amount * n)}${i > 0 ? ` (${p.amount > steps[i - 1].amount ? '+' : ''}${formatPercent((p.amount - steps[i - 1].amount) / steps[i - 1].amount, 0)})` : ''}`} />)}
+        </tbody></table>
+        </div>
     </Shell>
   );
 }
