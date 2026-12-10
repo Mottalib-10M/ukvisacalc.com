@@ -8,7 +8,14 @@ export const CURRENCY = 'GBP';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-13';
+/** Dates tirées de git par scripts/date-maj.mjs (prebuild), jamais saisies à la main (MASTERFACTORY IV.8.2). */
+import DATES from './date-maj.json';
+export const LAST_UPDATED: string = DATES.date;
+const PAGES_UPDATED: Record<string, string> = DATES.pages;
+const PAGES_CREATED: Record<string, string> = DATES.created;
+/** Date du dernier changement de la page (son fichier de contenu) ; les autres pages prennent celle du site. */
+export const pageDate = (path: string): string => PAGES_UPDATED[path] ?? LAST_UPDATED;
+export const pageCreated = (path: string): string => PAGES_CREATED[path] ?? pageDate(path);
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Publisher of UK visa cost, salary threshold, settlement date and sponsor register calculators"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners publishes UK VisaCalc, free calculators for people applying for a UK visa and for the employers who sponsor them: the Skilled Worker salary threshold of every SOC 2020 occupation code, the total of Home Office fees and immigration health surcharge for a family, the dates of indefinite leave to remain and naturalisation with the rolling 180-day absence rule, the spouse visa income and savings test, decision dates and a daily copy of the register of licensed sponsors, all read on GOV.UK."};

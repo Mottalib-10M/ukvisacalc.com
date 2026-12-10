@@ -184,3 +184,16 @@ export function citizenshipDate(ukStart: ISO, ilrDate: ISO, tripsIn: Trip[], spo
   }
   return { spouse, years, earliest: null, reason: 'absences too long within the next six years', ilrPlus12, checks: null };
 }
+
+/**
+ * Skilled Worker settlement from 27 January 2027 (Statement of Changes HC 791, APP SW10 to SW13): an application
+ * made on or after that date needs 10 years, unless SW 23A.3 applies (salary of at least £50,271, a Table 3 public
+ * service job, or the transitional rows for care, health and education workers who applied before 12 May 2025),
+ * and the 5-year application is a one-off, made within 28 days of completing the 5 years. Returns null when the
+ * date given is before 27 January 2027 or the route is not Skilled Worker (HC 791 changes no other route).
+ */
+export function skilledWorker2027Note(route: SettleRoute, applyOn: ISO): string | null {
+  const E = P.settlement.earned2027;
+  if (route !== 'skilled-worker' || applyOn < E.from) return null;
+  return `From 27 January 2027 (HC 791), a Skilled Worker application for settlement needs ${E.years} years, unless you earn at least £${E.fiveYearSalary.toLocaleString('en-GB')} from your sponsor, work in a Table 3 public service job, or are a care, health or education worker who applied before 12 May 2025 (£${E.transitionalSalary.toLocaleString('en-GB')}). The 5-year application is then a one-off: apply within ${E.applyWithinDays} days of completing 5 years, or before the permission you hold on 27 January 2027 expires. An application made before 27 January 2027 is decided under the current rules.`;
+}

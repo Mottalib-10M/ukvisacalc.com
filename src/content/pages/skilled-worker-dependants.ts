@@ -31,7 +31,7 @@ export default definePage({
 <li>you were sponsored in a medium skilled code under the rules before ${K.date(S.mediumSkilledCutoff)}, or as a care worker before 11 March 2024, and have held Skilled Worker permission in those codes ever since;</li>
 <li>the child was born in the UK;</li>
 <li>for a child already in the UK: you are the sole surviving parent or have sole responsibility, or the other parent is also a sponsored worker in such a code;</li>
-<li>prison officers (code ${S.prisonOfficer.code}) applying from inside the UK.</li>
+<li>prison officers (code ${S.prisonOfficer.code}) applying from inside the UK, and, for certificates issued from 1 January 2027 to ${K.date(S.prisonOfficer.cosUntil2027)}, residential workers in probation Approved Premises (code 3229), added by the Statement of Changes HC 791.</li>
 </ul>
 <p>Check the code before accepting an offer if your family's plans depend on it. The ${h.a('soc-code-checker', 'SOC code checker')} shows the table of each code.</p>
 <h2>Money to show and the family bill</h2>

@@ -8,7 +8,7 @@ import SOC from '../src/data/soc.json';
 import FEES from '../src/data/fees.json';
 import { FEE, ihs, visaCost, feeLine, LINES } from '../src/lib/engine/fees';
 import { checkSkilledWorker, occupation, payOptions, discountedRate } from '../src/lib/engine/skilled';
-import { settlementDate, citizenshipDate, tripDays, absentBetween } from '../src/lib/engine/settlement';
+import { settlementDate, citizenshipDate, tripDays, absentBetween, skilledWorker2027Note } from '../src/lib/engine/settlement';
 import { spouseTest, requiredIncome } from '../src/lib/engine/family';
 import { decisionDate, skillsCharge, sponsorCost, studentFunds } from '../src/lib/engine/misc';
 import { addMonths, addWorkingDays, diffDays, longDate } from '../src/lib/engine/dates';
@@ -175,6 +175,34 @@ describe('Skilled Worker salary test', () => {
     expect(t1.length).toBe(91);
     for (const o of t1 as Array<{ code: string; goingRate: number }>) expect(o.goingRate, o.code).toBeGreaterThan(20000);
     expect(discountedRate(occupation('2136')!, 0.7, 33400, false)).toBeCloseTo(28840, 0);
+  });
+});
+
+describe('Statement of Changes HC 791 (laid 10 December 2026)', () => {
+  it('keeps 5241 on the Temporary Shortage List until 31 July 2028 for a certificate issued in 2027', () => {
+    const r = checkSkilledWorker({ code: '5241', salary: 42000, hours: 37.5, situation: 'standard', nation: 'England', cosFrom2027: true });
+    expect(r.route).toBe('tsl'); expect(r.codeNote).toContain('31 July 2028'); expect(r.passes).toBe(true);
+  });
+  it('closes 4122 and 3533 to new recruits from 1 January 2027', () => {
+    for (const code of ['4122', '3533']) expect(checkSkilledWorker({ code, salary: 60000, hours: 37.5, situation: 'standard', nation: 'England', cosFrom2027: true }).eligibleCode).toBe(false);
+  });
+  it('opens 5211, added by HC 791, only for a certificate issued from 1 January 2027', () => {
+    expect(checkSkilledWorker({ code: '5211', salary: 45000, hours: 37.5, situation: 'standard', nation: 'England', cosFrom2027: true }).route).toBe('tsl');
+  });
+  it('lists 28 codes, 8 of them new', () => {
+    expect(P.tsl2027.codes.length).toBe(28);
+  });
+  it('drops the Immigration Salary List for a first visa from 1 January 2027', () => {
+    const isl = SOC.occupations.find((o: { isl?: { all: boolean; nations: string[] }; tier: string }) => o.isl?.all && o.isl.nations.includes('England') && o.tier === 'medium') as { code: string };
+    const r = checkSkilledWorker({ code: isl.code, salary: 0, hours: 37.5, situation: 'standard', nation: 'England', cosFrom2027: true });
+    expect(r.route).not.toBe('isl');
+  });
+  it('warns about the 10-year Skilled Worker rule for an application from 27 January 2027', () => {
+    const r = settlementDate('skilled-worker', '2022-03-01', []);
+    expect(r.earliestApply >= '2027-01-27').toBe(true);
+    expect(skilledWorker2027Note('skilled-worker', r.earliestApply)).toContain('50,271');
+    expect(skilledWorker2027Note('skilled-worker', '2027-01-26')).toBeNull();
+    expect(skilledWorker2027Note('family', '2027-06-01')).toBeNull();
   });
 });
 

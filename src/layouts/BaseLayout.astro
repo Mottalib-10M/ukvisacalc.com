@@ -3,7 +3,7 @@ import { displayDate } from '../lib/format';
 import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { consentStrings } from '../data/consent-strings';
-import { SITE_URL, YEAR, LAST_UPDATED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL } from '../data/site-config';
+import { SITE_URL, YEAR, pageDate, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL } from '../data/site-config';
 import { t } from '../i18n/ui';
 import { altPaths, route, LOCALES, DEFAULT_LOCALE, type Locale } from '../i18n/routes';
 import { navCategories, navDirect, footerColumns, popularLinks } from '../i18n/nav';
@@ -13,6 +13,7 @@ interface Props { title: string; description: string; lang: Locale; canonical?: 
 const { title, description, lang, canonical, ogImage, noindex = false, jsonLd = [], breadcrumbs = [] } = Astro.props;
 const ui = t(lang);
 const pathname = Astro.url.pathname;
+const LAST_UPDATED = pageDate(pathname);
 const canonicalUrl = canonical ?? `${SITE_URL}${pathname}`;
 const ogImageUrl = ogImage ?? `${SITE_URL}/og-${lang}.png`;
 const alts = altPaths(pathname);

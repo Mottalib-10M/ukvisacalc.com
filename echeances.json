@@ -1,0 +1,44 @@
+[
+  {
+    "page": "/en/earned-settlement/",
+    "chiffre": "Suite de l'earned settlement après HC 791 (autres voies que Skilled Worker, parcours 3 ans et 20 ans, guide annoncé) ; entrée en vigueur du 27 janvier 2027 à confirmer sur les pages GOV.UK",
+    "source": "Statements of Changes, https://www.gov.uk/government/collections/immigration-rules-statement-of-changes",
+    "relireLe": "2027-01-27"
+  },
+  {
+    "page": "/en/temporary-shortage-list/",
+    "chiffre": "Mise en ligne de l'Appendix Temporary Shortage List (28 codes, 31 juillet 2028) et suppression de l'Immigration Salary List ; vérifier que build-data.py lit la nouvelle annexe",
+    "source": "HC 791, Immigration Rules sur GOV.UK",
+    "relireLe": "2027-01-04"
+  },
+  {
+    "page": "/en/uk-visa-changes/",
+    "chiffre": "Frais et surtaxe santé 2027 (règlement habituellement déposé en mars pour avril)",
+    "source": "https://www.gov.uk/government/publications/visa-regulations-revised-table",
+    "relireLe": "2027-03-15"
+  },
+  {
+    "page": "/en/ilr-requirements/",
+    "chiffre": "Anglais B2 pour l'ILR au 26 mars 2027 (HC 1691) : vérifier qu'aucun texte ne l'a déplacé",
+    "source": "Immigration Rules, Appendix English Language",
+    "relireLe": "2027-03-20"
+  },
+  {
+    "page": "/en/skilled-worker-visa-processing-time/",
+    "chiffre": "Délais de décision UKVI (tables du 9 septembre 2026)",
+    "source": "https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk",
+    "relireLe": "2027-01-15"
+  },
+  {
+    "page": "/en/high-potential-individual-visa/",
+    "chiffre": "Liste d'universités HPI 2027",
+    "source": "https://www.gov.uk/government/publications/high-potential-individual-visa-global-universities-list",
+    "relireLe": "2027-11-02"
+  },
+  {
+    "page": "/en/skilled-worker-going-rates/",
+    "chiffre": "Taux transitoires (options F à J) prolongés jusqu'au 4 avril 2035 au lieu de 2030 à partir du 27 janvier 2027 (HC 791, APP SW2, APP SO1) : mettre à jour skilledWorker.transitional.until et les pages qui citent 2030",
+    "source": "HC 791, https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+    "relireLe": "2027-01-27"
+  }
+]

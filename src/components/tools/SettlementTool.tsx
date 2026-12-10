@@ -9,7 +9,7 @@ import DateField from '../ui/DateField';
 import SelectField from '../ui/SelectField';
 import Toggle from '../ui/Toggle';
 import Shell, { Row, Verdict } from './Shell';
-import { settlementDate, citizenshipDate, tripDays, ROUTE_YEARS, type SettleRoute, type Trip } from '../../lib/engine/settlement';
+import { settlementDate, citizenshipDate, tripDays, ROUTE_YEARS, skilledWorker2027Note, type SettleRoute, type Trip } from '../../lib/engine/settlement';
 import { addMonths, addYears, isIso } from '../../lib/engine/dates';
 import { readParams, str, updateURL } from '../../lib/url-state';
 import { int, longDate } from './fmt';
@@ -75,6 +75,7 @@ export default function SettlementTool({ mode = 'ilr', initialRoute = 'skilled-w
           <Row label={spouse === 'yes' ? 'Citizenship (spouse of a British citizen)' : 'Citizenship, at the earliest'} value={cit.earliest ? longDate(cit.earliest) : '–'} strong={mode !== 'citizenship'} />
         </tbody></table>
         {cit.checks && <p className="mt-2 text-xs text-navy-700">On that date: {int(cit.checks.absentPeriod)} days abroad in {cit.years} years (limit {cit.checks.maxPeriod}), {int(cit.checks.absent12m)} in the last 12 months (limit {cit.checks.max12m}); set by {cit.reason}.</p>}
+        {skilledWorker2027Note(route, res.earliestApply) && <p className="mt-2 text-xs text-amber-800">{skilledWorker2027Note(route, res.earliestApply)}</p>}
         <p className="mt-2 text-xs text-navy-700">Whole days only: the day you leave and the day you come back are not counted. {isIso(ilrDate) ? '' : 'Citizenship assumes ILR granted on the first application date; enter the real date when you have it.'}</p>
       </>}>
       <SelectField id={`${id}-r`} label="Route to settlement" value={route} onChange={(v) => setRoute(v as SettleRoute)} options={ROUTES} className="sm:col-span-2" />

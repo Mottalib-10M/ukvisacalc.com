@@ -1,7 +1,7 @@
 {
  "_lisezmoi": "Règles et seuils lus sur GOV.UK le 2026-10-13 (Open Government Licence v3.0). Les barèmes de frais (fees.json), les codes SOC (soc.json), le registre des sponsors (sponsors-meta.json, public/data/sponsors/) et les jours fériés (bank-holidays.json) sortent de scripts/build-data.py ; ce fichier porte tout le reste, chaque bloc avec la clé de sa source. Relire à chaque Statement of Changes (CONTRIBUTING-PAGES.md).",
  "year": 2026,
- "retrieved_at": "2026-10-13",
+ "retrieved_at": "2026-12-10",
  "valid_from": "2026-10-08",
  "valid_to": "2027-03-25",
  "skilledWorker": {
@@ -69,7 +69,9 @@
   "maxCosYears": 5,
   "prisonOfficer": {
    "code": "3314",
-   "general": 31300
+   "general": 31300,
+   "cosUntil2027": "2028-07-31",
+   "_hc791": "HC 791 (APP SW1, SW3, SW7, SW16, SW17), for certificates issued from 1 January 2027: switching and the lower thresholds extended to certificates issued on or before 31 July 2028, sponsorship up to 5 years, Approved Premises jobs (3229, probation residential workers) added; new entrant rate £25,000 for those jobs."
   },
   "careWorkerCodes": [
    "6135",
@@ -151,8 +153,18 @@
   "lifeInUkTest": 50,
   "englishB2SettlementFrom": "2027-03-26",
   "loseIlrAfterYears": 2,
-  "earnedSettlementStatus": "Consultation published 2025-11-20 (open until 2026-02-13). Government response CP 1707 added to GOV.UK 2026-11-02 (accessible version 2026-11-12, read 2026-11-22): 10-year baseline, 5 and 3-year pathways, 20 years after breaches; no commencement date. No change to the qualifying periods had been laid in the Immigration Rules by the Statement of Changes HC 584 (in force 8 October 2026).",
-  "_absences": "Whole days only: the day you leave and the day you return are not counted (continuous residence guidance v10.0). Rolling: no more than 180 days in any 12-month window, for permission granted on or after 11 January 2018."
+  "earnedSettlementStatus": "Government response CP 1707 (2026-11-02). First rules laid in the Statement of Changes HC 791 on 2026-12-10, Skilled Worker route only, in force 27 January 2027: 10-year qualifying period, 5 years under SW 23A.3 (salary of £50,271, Table 3 public service jobs, or the transitional rows for care, health and education workers who applied before 12 May 2025, at £25,000). Other routes unchanged by HC 791.",
+  "_absences": "Whole days only: the day you leave and the day you return are not counted (continuous residence guidance v10.0). Rolling: no more than 180 days in any 12-month window, for permission granted on or after 11 January 2018.",
+  "earned2027": {
+   "_source": "hc_791",
+   "from": "2027-01-27",
+   "years": 10,
+   "fiveYearSalary": 50271,
+   "transitionalSalary": 25000,
+   "whitePaperCutoff": "2025-05-12",
+   "applyWithinDays": 28,
+   "transitionalUntil": "2035-04-04"
+  }
  },
  "citizenship": {
   "_source": "citizenship",
@@ -474,6 +486,50 @@
   "earned_settlement_paper": {
    "url": "https://www.gov.uk/government/consultations/earned-settlement/a-fairer-pathway-to-settlement-statement-and-accompanying-consultation-on-earned-settlement-accessible",
    "label": "Home Office: A Fairer Pathway to Settlement, statement and consultation on earned settlement (CP 1448)"
+  },
+  "hc_791": {
+   "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026",
+   "label": "Statement of Changes HC 791 (10 December 2026): Skilled Worker settlement from 27 January 2027, Temporary Shortage List and end of the Immigration Salary List from 1 January 2027"
+  }
+ },
+ "tsl2027": {
+  "_source": "hc_791",
+  "_note": "Appendix Temporary Shortage List inserted by HC 791 (APP TSL1, APP SW6): applies to certificates of sponsorship issued from 1 January 2027; a certificate issued before then is decided under the rules of 31 December 2026. Appendix Immigration Salary List deleted by APP ISL1 (same date); options D and I become 'a job previously on the Immigration Salary List' (SW 11.1: extensions of workers last sponsored in an ISL job). Read in the PDF on 2026-12-10.",
+  "from": "2027-01-01",
+  "until": "2028-07-31",
+  "codes": [
+   "3112",
+   "3113",
+   "3114",
+   "3116",
+   "3120",
+   "3133",
+   "3512",
+   "3544",
+   "5211",
+   "5212",
+   "5213",
+   "5214",
+   "5221",
+   "5223",
+   "5235",
+   "5241",
+   "5242",
+   "5249",
+   "5313",
+   "5314",
+   "5315",
+   "5316",
+   "5319",
+   "5321",
+   "5322",
+   "5323",
+   "5330",
+   "8113"
+  ],
+  "jobs": {
+   "5249": "overhead line workers",
+   "5319": "building envelope specialists or curtain wall installers"
   }
  }
 }

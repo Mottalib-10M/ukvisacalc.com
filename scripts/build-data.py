@@ -8,7 +8,8 @@ Reads, with a cache in scripts/.cache-raw/ (ignored by git):
      https://www.gov.uk/government/publications/visa-regulations-revised-table
      -> src/data/fees.json (current table + history of each line);
   2. Appendix Skilled Occupations and Appendix Immigration Salary List (GOV.UK content API)
-     + the Temporary Shortage List of Appendix Skilled Worker (SW 6.1A)
+     + the Temporary Shortage List (Appendix Temporary Shortage List from HC 791, or SW 6.1A before it)
+     -- a list that disappears from GOV.UK keeps its last copy (HC 791 deletes the Immigration Salary List);
      -> src/data/soc.json;
   3. the register of licensed sponsors (daily CSV)
      -> public/data/sponsors/<letter>.json (search shards) + src/data/sponsors-meta.json;
@@ -254,35 +255,70 @@ def build_soc():
         o = rec(code, title)
         o['table'], o['tier'] = 'Table 6', 'ineligible'
         o['examples'] = examples(r[1])
+    # Previous copy: the lists below can vanish from GOV.UK (HC 791 deletes Appendix Immigration Salary List and
+    # moves the Temporary Shortage List out of Appendix Skilled Worker for certificates issued from 1 January 2027).
+    # When a source is gone, the last copy is kept: workers already sponsored in those jobs keep their rights (SW 11.1).
+    prev_path = os.path.join(ROOT, 'src', 'data', 'soc.json')
+    prev = json.load(open(prev_path, encoding='utf-8')) if os.path.exists(prev_path) else {}
+    prev_occ = {o['code']: o for o in prev.get('occupations', [])}
     # Immigration Salary List
-    isl_meta, isl_tabs, _ = tables_of('/guidance/immigration-rules/immigration-rules-appendix-immigration-salary-list', 'isl.json')
-    for r in isl_tabs[0]['rows'][2:]:
-        code, rest = split_code(r[0])
-        if not code or code not in occ: continue
-        crit = clean(r[0].split('–', 1)[1]) if '–' in r[0] else ''
-        occ[code]['isl'] = {'criteria': re.sub(r'\s*/\s*/\s*', ' ', crit).strip(), 'all': crit.lower().startswith('all jobs'),
-                            'nations': [n for n, v in zip(['England', 'Scotland', 'Wales', 'Northern Ireland'], r[1:5]) if v.strip().lower() == 'yes'],
-                            'until': clean(r[5])}
-    # Temporary Shortage List : plain list inside Appendix Skilled Worker (SW 6.1A)
+    try:
+        isl_meta, isl_tabs, _ = tables_of('/guidance/immigration-rules/immigration-rules-appendix-immigration-salary-list', 'isl.json')
+        for r in isl_tabs[0]['rows'][2:]:
+            code, rest = split_code(r[0])
+            if not code or code not in occ: continue
+            crit = clean(r[0].split('–', 1)[1]) if '–' in r[0] else ''
+            occ[code]['isl'] = {'criteria': re.sub(r'\s*/\s*/\s*', ' ', crit).strip(), 'all': crit.lower().startswith('all jobs'),
+                                'nations': [n for n, v in zip(['England', 'Scotland', 'Wales', 'Northern Ireland'], r[1:5]) if v.strip().lower() == 'yes'],
+                                'until': clean(r[5])}
+        isl_updated = isl_meta['public_updated_at'][:10]
+    except Exception as e:  # appendix deleted (APP ISL1): keep the last copy
+        print('  Immigration Salary List unavailable, last copy kept:', e)
+        for code, o in prev_occ.items():
+            if code in occ and o.get('isl'): occ[code]['isl'] = o['isl']
+        isl_updated = prev.get('islUpdated')
+    # Temporary Shortage List: the new Appendix Temporary Shortage List when GOV.UK publishes it (table: code and
+    # criteria, removal date), else the plain list inside Appendix Skilled Worker (SW 6.1A), else the last copy.
     sw = api('/guidance/immigration-rules/immigration-rules-appendix-skilled-worker', 'sw.json', 86400)
     body = sw['details']['body']; body = body if isinstance(body, str) else body[0]['content']
     txt = html.unescape(re.sub(r'<[^>]+>', '\n', body))
-    i = body.find('Temporary Shortage List</'); seg = body[i:body.find('SW 6.1B', i)]
-    ul = seg[seg.find('<ul>'):]
-    for m in re.finditer(r'<li>\s*(\d{4})\s+([^<]*?)\s*(?:(<ul>.*?</ul>)\s*)?</li>', ul, re.S):
-        code = m.group(1)
-        if code not in occ: continue
-        jobs = [html.unescape(re.sub(r'\s+', ' ', j)).strip() for j in re.findall(r'<li>([^<]+)</li>', m.group(3) or '')]
-        occ[code]['tsl'] = {'jobs': jobs}
-    m = re.search(r'before (\d{1,2} \w+ \d{4})\.\s*Temporary Shortage List', txt.replace('\n', ' '))
-    tsl_until = m.group(1) if m else None
+    tsl_until, found = None, False
+    try:
+        _, tsl_tabs, _ = tables_of('/guidance/immigration-rules/immigration-rules-appendix-temporary-shortage-list', 'tsl.json')
+        dates = set()
+        for t in tsl_tabs:
+            for r in t['rows']:
+                code, rest = split_code(r[0])
+                if not code or code not in occ: continue
+                only = re.search(r'only\s+(.+)$', rest, re.I)
+                occ[code]['tsl'] = {'jobs': [clean(only.group(1))] if only else []}
+                dates.add(clean(r[-1])); found = True
+        if found: tsl_until = sorted(dates)[0] if len(dates) == 1 else ', '.join(sorted(dates))
+    except Exception as e:
+        print('  Appendix Temporary Shortage List not online yet:', e)
+    i = body.find('Temporary Shortage List</')
+    if not found and i >= 0 and '<ul>' in body[i:body.find('SW 6.1B', i)]:
+        seg = body[i:body.find('SW 6.1B', i)]
+        ul = seg[seg.find('<ul>'):]
+        for m in re.finditer(r'<li>\s*(\d{4})\s+([^<]*?)\s*(?:(<ul>.*?</ul>)\s*)?</li>', ul, re.S):
+            code = m.group(1)
+            if code not in occ: continue
+            jobs = [html.unescape(re.sub(r'\s+', ' ', j)).strip() for j in re.findall(r'<li>([^<]+)</li>', m.group(3) or '')]
+            occ[code]['tsl'] = {'jobs': jobs}; found = True
+        m = re.search(r'before (\d{1,2} \w+ \d{4})\.\s*Temporary Shortage List', txt.replace('\n', ' '))
+        tsl_until = m.group(1) if m else None
+    if not found:
+        print('  Temporary Shortage List not found on GOV.UK, last copy kept')
+        for code, o in prev_occ.items():
+            if code in occ and o.get('tsl'): occ[code]['tsl'] = o['tsl']
+        tsl_until = prev.get('tslUntil')
     lst = sorted(occ.values(), key=lambda o: o['code'])
     write('src/data/soc.json', {
         'source': 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-occupations',
         'islSource': 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-immigration-salary-list',
         'swSource': 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker',
         'licence': 'Open Government Licence v3.0', 'retrieved': time.strftime('%Y-%m-%d'),
-        'asoUpdated': meta['public_updated_at'][:10], 'islUpdated': isl_meta['public_updated_at'][:10], 'swUpdated': sw['public_updated_at'][:10],
+        'asoUpdated': meta['public_updated_at'][:10], 'islUpdated': isl_updated, 'swUpdated': sw['public_updated_at'][:10],
         'tslUntil': tsl_until, 'bands': bands, 'teachers': teachers, 'occupations': lst}, indent=0)
 
 

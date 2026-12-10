@@ -3,7 +3,7 @@ import { LANG_TAGS as __LT } from '../data/site-config';
 import { displayDate } from '../lib/format';
 import BaseLayout from './BaseLayout.astro';
 import Crumbs from '../components/Crumbs.astro';
-import { YEAR, LAST_UPDATED, AUTHOR_NAME, AUTHOR_ROLE } from '../data/site-config';
+import { YEAR, pageDate, AUTHOR_NAME, AUTHOR_ROLE } from '../data/site-config';
 import { t } from '../i18n/ui';
 import { route, type Locale } from '../i18n/routes';
 import type { FAQItem } from '../lib/seo';
@@ -11,6 +11,8 @@ interface BreadcrumbItem { label: string; href?: string }
 interface Props { title: string; description: string; lang: Locale; canonical?: string; ogImage?: string; noindex?: boolean; jsonLd?: string[]; related?: Array<{ href: string; name: string; description: string }>; faqs?: FAQItem[]; /** Generated questions, whose wording repeats across pages: rendered first, marked data-chrome (RECETTE §6.4). */ faqsChrome?: FAQItem[]; sources?: Array<{ name: string; url: string }>; breadcrumbs?: BreadcrumbItem[]; showAuthor?: boolean; dateEnHaut?: boolean; /** Titre d'une page sans bandeau propre (pages légales) : posé avec le fil d'Ariane dans le bandeau. */ h1?: string }
 const { title, description, lang, canonical, ogImage, noindex = false, jsonLd = [], related = [], faqs = [], faqsChrome = [], sources = [], breadcrumbs = [], showAuthor = true, dateEnHaut = false, h1 } = Astro.props;
 const ui = t(lang);
+// Date of the last change of THIS page (scripts/date-maj.mjs), shown and used in dateModified.
+const LAST_UPDATED = pageDate(Astro.url.pathname);
 ---
 <BaseLayout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} noindex={noindex} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
   {/* Date en haut seulement sur une page de lecture (GuideLayout, dateEnHaut) : sur un

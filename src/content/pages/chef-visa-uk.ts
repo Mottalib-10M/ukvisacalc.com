@@ -14,7 +14,7 @@ const status = (x: ReturnType<typeof K.occ>) =>
   x.table === 'Table 1' ? 'open to new applicants'
   : x.table === 'Table 6' ? 'not eligible at all'
   : x.isl ? `salary list only (${x.isl.criteria})`
-  : x.tsl ? `shortage list until ${K.SOC.tslUntil}`
+  : x.tsl ? `shortage list until ${K.SOC.tslUntil}${K.P.tsl2027.codes.includes(x.code) ? `, then until ${K.date(K.P.tsl2027.until)}` : ', then closed'}`
   : 'existing Skilled Workers only';
 
 export default definePage({
@@ -49,8 +49,8 @@ ${h.table(['Code', 'Occupation', 'Table', 'New applicants'], KITCHEN.map((x) => 
     { q: 'Can a restaurant still sponsor a chef from abroad?', a: `No. Since ${cut} code 5434 is a medium skilled occupation, and new applicants can only be sponsored in such codes if they are on the Immigration Salary List or the Temporary Shortage List. Chefs are on neither, so no certificate of sponsorship for a new chef visa can succeed, whatever the salary offered.` },
     { q: 'I am a chef on a Skilled Worker visa granted in 2024. Can I change restaurants?', a: `Yes, if your permission was granted before ${cut} and has been continuous since. The new restaurant needs a sponsor licence and must pay at least ${K.gbp(since2025)} for a 37.5-hour week, or ${K.gbp(since2024)} if your first Skilled Worker permission started before 4 April 2024.` },
     { q: 'Can a Graduate visa holder switch to a chef job?', a: 'Not on code 5434, because the switch would be a first Skilled Worker application in a medium skilled code that is on no shortage list. A Graduate visa itself allows any work, including as a chef, until it expires, but it cannot be extended and that time does not lead to a chef visa.' },
-    { q: 'Could chefs be added back to a shortage list?', a: `Only by a Statement of Changes to the Immigration Rules. The current Temporary Shortage List runs until ${K.SOC.tslUntil} and does not include 5434. This page follows the rules in force and will change if a later Statement adds the code; until then any such report is speculation.` },
+    { q: 'Could chefs be added back to a shortage list?', a: `Only by a Statement of Changes to the Immigration Rules. The current Temporary Shortage List runs until ${K.SOC.tslUntil}, and the new list laid in HC 791 on 10 December 2026, for certificates issued from 1 January 2027 to ${K.date(K.P.tsl2027.until)}, does not include 5434 either. This page follows the rules in force and will change if a later Statement adds the code; until then any such report is speculation.` },
   ],
   related: ['skilled-worker-visa', 'immigration-salary-list', 'temporary-shortage-list', 'high-potential-individual-visa', 'uk-ancestry-visa'],
-  sources: ['appendix_aso', 'appendix_sw', 'appendix_isl', 'sw_visa'],
+  sources: ['hc_791', 'appendix_aso', 'appendix_sw', 'appendix_isl', 'sw_visa'],
 });

@@ -10,6 +10,12 @@ const elec = K.occ('5241'), elecStd = run('5241', 0), elecNe = run('5241', 0, 'n
 const plan = K.occ('3116'), planStd = run('3116', 0);
 const ship = K.occ('3512'), shipStd = run('3512', 0);
 const onBoth = L.filter((o) => o.isl).map((o) => o.code);
+// HC 791 (laid 10 December 2026): Appendix Temporary Shortage List for certificates issued from 1 January 2027.
+const N = K.P.tsl2027;
+const jobs27 = N.jobs as Record<string, string>;
+const kept = L.filter((o) => N.codes.includes(o.code)).map((o) => o.code);
+const out = L.filter((o) => !N.codes.includes(o.code)).map((o) => o.code);
+const added = N.codes.filter((c) => !L.some((o) => o.code === c));
 
 export default definePage({
   id: 'temporary-shortage-list',
@@ -32,14 +38,20 @@ export default definePage({
 ${h.table(['Code', 'Occupation', 'Going rate', 'Only these jobs'],
     L.map((o) => [o.code, o.title, o.goingRate ? K.gbp(o.goingRate) : 'n/a', o.tsl!.jobs.length ? o.tsl!.jobs.join(', ') : 'All jobs']),
     `Temporary Shortage List, rule SW 6.1A of Appendix Skilled Worker (updated ${K.date(K.SOC.swUpdated)}); going rates from Table 1a of Appendix Skilled Occupations, ${S.goingRateHours}-hour week.`, ['l', 'l', 'r', 'l'])}
+<h2>From 1 January 2027: the new list of ${N.codes.length} codes (HC 791)</h2>
+<p>The ${h.src('hc_791', 'Statement of Changes HC 791')}, laid on 10 December 2026, replaces the list above with a new Appendix Temporary Shortage List, drawn from the Migration Advisory Committee's review. It applies to certificates of sponsorship issued from ${K.date(N.from)}; a certificate issued on or before 31 December 2026 is still decided under the list above. Every entry of the new list has the same removal date: the certificate must be issued on or before ${K.date(N.until)}. ${kept.length} codes stay, ${out.length} leave and ${added.length} join: ${K.listOf(added)}. The codes that leave (${K.listOf(out)}) close to new recruits for certificates issued from ${K.date(N.from)}; HC 791 gives no transitional protection for a code removed from this list, so a worker who wants to extend later needs a job in another eligible code.</p>
+${h.table(['Code', 'Occupation', 'Jobs covered', 'On the list until 31 December 2026'],
+    N.codes.map((c) => [c, K.occ(c)?.title ?? c, jobs27[c] ? `Only ${jobs27[c]}` : 'All jobs', L.some((o) => o.code === c) ? 'Yes' : 'No, new']),
+    `Appendix Temporary Shortage List inserted by HC 791 (APP TSL1), certificates issued from ${K.date(N.from)} to ${K.date(N.until)}.`, ['l', 'l', 'l', 'l'])}
+<p>The salary rule and the bar on new dependants do not change with the new list. Set the calculator above to "From 1 January 2027" to test a job under the new list.</p>
 <h2>No new dependants, and a hard deadline</h2>
 <p>Under rules SW 29.1A and SW 32A.2, a partner or child can only be sponsored as a dependant of a Skilled Worker whose job is in Table 1, 2 or 3 of Appendix Skilled Occupations. Table 1a jobs reached through this list fall outside that, so a new worker comes alone. The exceptions are narrow: workers already sponsored in a medium skilled job since before ${K.date(S.mediumSkilledCutoff)}, a child born in the UK, or a child in the UK whose other parent is also sponsored in a medium skilled job or for whom you are the sole surviving parent. The ${h.a('skilled-worker-dependants', 'dependants page')} sets out each case.</p>
-<p>The date in SW 6.1A is about the certificate, not the application: the certificate must be issued before ${until}. An application made a few weeks later on such a certificate is still on time, as long as it is made within ${S.cosApplyWithinMonths} months of receiving the certificate. As the rules stood on ${K.date(K.P.retrieved_at)}, nothing replaced the list after that date. A later extension in the same code would need a new certificate, so check the rules in force when the time comes; workers granted before ${K.date(S.mediumSkilledCutoff)} keep their transitional access to medium skilled codes regardless. The list is printed in ${h.src('appendix_sw', 'Appendix Skilled Worker')}; the jobs with a lower floor are on the ${h.a('immigration-salary-list', 'Immigration Salary List page')}.</p>`,
+<p>The date in SW 6.1A is about the certificate, not the application: the certificate must be issued before ${until}. An application made a few weeks later on such a certificate is still on time, as long as it is made within ${S.cosApplyWithinMonths} months of receiving the certificate. After that date the new list of HC 791 takes over, with its own deadline of ${K.date(N.until)}. A later extension in the same code needs a new certificate, so it follows the list in force when the certificate is issued; workers granted before ${K.date(S.mediumSkilledCutoff)} keep their transitional access to medium skilled codes regardless. The list is printed in ${h.src('appendix_sw', 'Appendix Skilled Worker')}; the jobs with a lower floor are on the ${h.a('immigration-salary-list', 'Immigration Salary List page')}.</p>`,
   faqs: [
     { q: 'Is the Temporary Shortage List the same as the Immigration Salary List?', a: `No. The Immigration Salary List lowers the salary floor to ${K.gbp(S.isl.floor)} and the visa fee. The Temporary Shortage List only makes ${L.length} medium skilled codes eligible for new applicants, with the standard ${K.gbp(S.general)} or going rate threshold and the standard fee. A few codes appear on both, and the list rules differ for dependants as well.` },
     { q: 'Can I bring my partner if my job is on the Temporary Shortage List?', a: `Not as a new applicant. Dependants are tied to jobs in Tables 1, 2 and 3 of Appendix Skilled Occupations, and shortage list codes come from Table 1a. A partner or child can join only if you have been sponsored in a medium skilled job since before ${K.date(S.mediumSkilledCutoff)}; a child born in the UK can also apply.` },
-    { q: 'What happens after the Temporary Shortage List deadline?', a: `Certificates of sponsorship for these codes must be issued before ${until} to count. The rules in force on ${K.date(K.P.retrieved_at)} contain nothing that replaces the list after that date, so new recruitment into these codes would close unless the Home Office lays a change. Read any Statement of Changes published before the deadline.` },
+    { q: 'What happens after the Temporary Shortage List deadline?', a: `Certificates issued on or before 31 December 2026 use the current list. From ${K.date(N.from)}, the Statement of Changes HC 791 applies a new list of ${N.codes.length} codes, open to certificates issued on or before ${K.date(N.until)}. ${out.length} of today's codes, such as 4122 book-keepers and 3533 tax experts, close to new recruits, and ${added.length} trades join, such as bricklayers and plasterers.` },
   ],
   related: ['immigration-salary-list', 'soc-code-checker', 'skilled-worker-visa-salary-threshold', 'skilled-worker-dependants', 'skilled-worker-visa', 'skilled-worker-going-rates'],
-  sources: ['appendix_sw', 'appendix_aso', 'sw_visa'],
+  sources: ['hc_791', 'appendix_sw', 'appendix_aso', 'sw_visa'],
 });

@@ -59,6 +59,9 @@ export interface SwInput {
   islCriteria?: boolean;
   /** Sponsored by the NHS, a listed health body or a regulated care provider (SW A1.1). */
   healthEmployer?: boolean;
+  /** Certificate of sponsorship issued on or after 1 January 2027 (HC 791): Appendix Temporary Shortage List
+   *  of params.tsl2027 instead of the SW 6.1A list, and no Immigration Salary List for a first visa. */
+  cosFrom2027?: boolean;
 }
 
 export interface SwResult {
@@ -93,6 +96,12 @@ const LABEL: Record<Situation, string> = {
 export const SITUATION_LABELS = LABEL;
 
 const round = (x: number) => Math.round(x * 100) / 100;
+const T27 = P.tsl2027;
+const T27_JOBS = T27.jobs as Record<string, string>;
+const longUntil = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** On the Temporary Shortage List for the certificate date chosen. */
+const onTsl = (o: Occupation, from2027: boolean) => (from2027 ? T27.codes.includes(o.code) : !!o.tsl);
+const tslJobs = (o: Occupation, from2027: boolean) => (from2027 ? (T27_JOBS[o.code] ? [T27_JOBS[o.code]] : []) : o.tsl?.jobs ?? []);
 
 function islFor(o: Occupation, nation: Nation, criteria: boolean): boolean {
   if (!o.isl) return false;
@@ -146,7 +155,10 @@ export function checkSkilledWorker(inp: SwInput): SwResult {
   const ashe = S.asheCodes.includes(inp.code) && !!inp.healthEmployer;
   const transitional = !!inp.transitional || ashe;
   // An entry limited to some jobs ("only archaeologists") applies only when the visitor confirms it.
-  const islApplies = islFor(o, inp.nation, inp.islCriteria === true);
+  // From 1 January 2027 the Immigration Salary List is deleted (HC 791, APP ISL1): options D and I only for a
+  // worker already sponsored in a job of the list (SW 11.1), approximated here by "already a Skilled Worker".
+  const from2027 = !!inp.cosFrom2027;
+  const islApplies = islFor(o, inp.nation, inp.islCriteria === true) && (!from2027 || !!inp.mediumBefore2025 || transitional);
   base.islApplies = islApplies;
 
   // 1. Is the occupation code eligible?
@@ -160,17 +172,20 @@ export function checkSkilledWorker(inp: SwInput): SwResult {
   else if (o.table === 'Table 3') route = 'health-education';
   else if (o.table === 'Table 1a') {
     if (islApplies) route = 'isl';
-    else if (o.tsl) route = 'tsl';
+    else if (onTsl(o, from2027)) route = 'tsl';
     else if (inp.mediumBefore2025 || transitional) route = 'transitional-medium';
+    else if (from2027) { base.codeNote = `${o.code} is a "medium skilled" occupation (Table 1a). For a certificate of sponsorship issued from ${longUntil(T27.from)}, new applicants qualify only through the Temporary Shortage List of HC 791, which ${o.tsl ? 'drops this code: closed to new recruits' : 'does not include it'}; the Immigration Salary List no longer exists.`; return base; }
     else { base.codeNote = `${o.code} is a "medium skilled" occupation (Table 1a). New applicants qualify only if it is on the Immigration Salary List or the Temporary Shortage List, which it is not${o.isl ? ` in ${inp.nation} for this job` : ''}.`; return base; }
   } else if (o.table === 'Table 3a') {
     if (inp.mediumBefore2025 || transitional) route = 'transitional-medium';
     else { base.codeNote = `${o.code} (Table 3a) is open only to workers already sponsored in it under the rules before 22 July 2025.`; return base; }
   }
   base.eligibleCode = true; base.route = route;
-  const islNote = islApplies && route !== 'isl' ? ` Also on the Immigration Salary List in ${inp.nation} until ${o.isl!.until} (lower fee, £${S.isl.floor.toLocaleString('en-GB')} floor).` : '';
-  base.codeNote = route === 'isl' ? `On the Immigration Salary List in ${inp.nation} until ${o.isl!.until}.`
-    : route === 'tsl' ? `On the Temporary Shortage List: certificate of sponsorship must be issued before ${SOC.tslUntil}.${o.tsl!.jobs.length ? ` Only: ${o.tsl!.jobs.join(', ')}.` : ''}`
+  const tslUntil = from2027 ? longUntil(T27.until) : SOC.tslUntil;
+  const jobs = tslJobs(o, from2027);
+  const islNote = islApplies && route !== 'isl' ? (from2027 ? ` Previously on the Immigration Salary List: the £${S.isl.floor.toLocaleString('en-GB')} floor stays open only to a worker last sponsored in this job (SW 11.1).` : ` Also on the Immigration Salary List in ${inp.nation} until ${o.isl!.until} (lower fee, £${S.isl.floor.toLocaleString('en-GB')} floor).`) : '';
+  base.codeNote = route === 'isl' ? (from2027 ? `Previously on the Immigration Salary List: option ${transitional ? 'I' : 'D'} stays open to a worker last sponsored in this job of the list (SW 11.1 as amended by HC 791).` : `On the Immigration Salary List in ${inp.nation} until ${o.isl!.until}.`)
+    : route === 'tsl' ? `On the Temporary Shortage List: certificate of sponsorship must be issued ${from2027 ? 'on or before' : 'before'} ${tslUntil}.${jobs.length ? ` Only: ${jobs.join(', ')}.` : ''}`
     : route === 'health-education' ? (o.scale === 'table4' ? 'Health occupation: going rate from the NHS pay band of the job (Table 4); bands 3 and 4 only for workers sponsored since before 22 July 2025.' : 'Health or education occupation: going rate from the national pay scale (Table 3).')
     : route === 'transitional-medium' ? 'Medium skilled occupation, open to you only under the transitional rules (continuous Skilled Worker permission).'
     : 'Higher skilled occupation (Table 1): eligible.';
@@ -204,7 +219,8 @@ export function checkSkilledWorker(inp: SwInput): SwResult {
   base.gap = round(counted - base.required);
   base.passes = gr != null && base.gap >= 0;
   if (sit === 'new-entrant' || sit === 'postdoc') warnings.push(`Your total stay on these discounted rates (including Graduate visa time) is limited to ${S.newEntrant.maxStayYears} years.`);
-  if (route === 'tsl') warnings.push(`Temporary Shortage List: the certificate of sponsorship must be issued before ${SOC.tslUntil}; dependants cannot join you on this list unless you were already in a medium skilled job before 22 July 2025.`);
+  if (!from2027 && o.table === 'Table 1a' && (o.tsl || o.isl)) warnings.push(T27.codes.includes(o.code) ? `For a certificate issued from ${longUntil(T27.from)}, ${o.code} stays on the Temporary Shortage List until ${longUntil(T27.until)} (HC 791).` : `For a certificate issued from ${longUntil(T27.from)}, ${o.code} is ${o.tsl ? 'off the Temporary Shortage List' : 'no longer on any list'} (HC 791): closed to new recruits.`);
+  if (route === 'tsl') warnings.push(`Temporary Shortage List: the certificate of sponsorship must be issued ${from2027 ? 'on or before' : 'before'} ${tslUntil}; dependants cannot join you on this list unless you were already in a medium skilled job before 22 July 2025.`);
 
   // 4. Alternatives, for the comparison table.
   const sits: Array<Situation | 'isl'> = route === 'health-education' ? [] : ['standard', ...(islApplies ? ['isl' as const] : []), 'new-entrant', ...(o.phd ? ['phd-stem' as const, 'phd-other' as const] : []), ...(S.postdoc.codes.includes(o.code) ? ['postdoc' as const] : [])];

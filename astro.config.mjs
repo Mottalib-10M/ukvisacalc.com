@@ -3,7 +3,8 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { SITE_URL, LAST_UPDATED } from './src/data/site-config.js';
+import { SITE_URL } from './src/data/site-config.js';
+import DATES from './src/data/date-maj.json' with { type: 'json' };
 import { ROUTES, NOINDEX_PATHS, LOCALES, DEFAULT_LOCALE } from './src/i18n/routes.js';
 export default defineConfig({
   site: SITE_URL, trailingSlash: 'always',
@@ -14,8 +15,9 @@ export default defineConfig({
          pages d'iframe, hors sitemap pour la meme raison. */
       return p !== '/' && !NOINDEX_PATHS.includes(p) && !p.startsWith('/embed/'); },
     serialize(item) {
-      item.lastmod = new Date(LAST_UPDATED);
       const p = new URL(item.url).pathname;
+      // lastmod = last change of THIS page (scripts/date-maj.mjs); pages without their own date get none (IV.8.2).
+      if (DATES.pages[p]) item.lastmod = new Date(DATES.pages[p]);
       const pair = ROUTES.find((r) => LOCALES.some((l) => r.paths[l] === p));
       if (pair && LOCALES.length > 1) item.links = [...LOCALES.map((l) => ({ lang: l, url: `${SITE_URL}${pair.paths[l]}` })), { lang: 'x-default', url: `${SITE_URL}${pair.paths[DEFAULT_LOCALE]}` }];
       return item;
