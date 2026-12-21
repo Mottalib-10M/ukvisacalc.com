@@ -1,10 +1,10 @@
 {
 "source":"https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers",
-"file":"https://assets.publishing.service.gov.uk/media/6b24f791e5a4867a05ed28e4/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-18.csv",
+"file":"https://assets.publishing.service.gov.uk/media/6b28e710963d6bb841d0cb38/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-21.csv",
 "licence":"Open Government Licence v3.0",
-"date":"2026-12-18",
-"rows":142566,
-"organisations":127299,
+"date":"2026-12-21",
+"rows":142482,
+"organisations":127226,
 "routes":[
 "Skilled Worker",
 "Tier 2 Ministers of Religion",
@@ -37,18 +37,18 @@
 "Temporary Worker (A (Premium))"
 ],
 "byRoute":{
-"Skilled Worker":122698,
-"Tier 2 Ministers of Religion":1952,
-"Global Business Mobility: UK Expansion Worker":427,
+"Skilled Worker":122626,
+"Tier 2 Ministers of Religion":1950,
+"Global Business Mobility: UK Expansion Worker":426,
 "Creative Worker":1566,
-"Global Business Mobility: Senior or Specialist Worker":10367,
+"Global Business Mobility: Senior or Specialist Worker":10366,
 "International Agreement":133,
-"Charity Worker":1511,
+"Charity Worker":1508,
 "Scale-up":92,
-"Global Business Mobility: Graduate Trainee":622,
+"Global Business Mobility: Graduate Trainee":620,
 "Global Business Mobility: Service Supplier":55,
 "Religious Worker":1418,
-"International Sportsperson":1458,
+"International Sportsperson":1455,
 "Government Authorised Exchange":248,
 "Seasonal Worker":6,
 "Global Business Mobility: Secondment Worker":6,
@@ -57,9 +57,9 @@
 "Tier 2 General":5
 },
 "byRating":{
-"Worker (A rating)":136772,
-"Temporary Worker (A rating)":5555,
-"Worker (UK Expansion Worker: Provisional )":90,
+"Worker (A rating)":136694,
+"Temporary Worker (A rating)":5550,
+"Worker (UK Expansion Worker: Provisional )":89,
 "Worker (B rating)":140,
 "Temporary Worker (B rating)":2,
 "Worker (A (SME+))":1,
@@ -67,7 +67,7 @@
 "Worker (A (Premium))":4,
 "Temporary Worker (A (Premium))":1
 },
-"skilledWorkerOrgs":121998,
+"skilledWorkerOrgs":121934,
 "bRatedOrgs":142,
 "shards":[
 "0",
@@ -101,14 +101,14 @@
 "topTowns":[
 {
 "town":"London",
-"orgs":36633,
-"skilled":35294,
+"orgs":36618,
+"skilled":35281,
 "b":18
 },
 {
 "town":"Birmingham",
-"orgs":3074,
-"skilled":2947,
+"orgs":3076,
+"skilled":2949,
 "b":4
 },
 {
@@ -119,44 +119,44 @@
 },
 {
 "town":"Leicester",
-"orgs":1409,
-"skilled":1364,
+"orgs":1408,
+"skilled":1363,
 "b":2
 },
 {
 "town":"Glasgow",
-"orgs":1383,
-"skilled":1301,
+"orgs":1379,
+"skilled":1297,
 "b":3
 },
 {
 "town":"Bristol",
-"orgs":1291,
-"skilled":1228,
+"orgs":1290,
+"skilled":1227,
 "b":0
 },
 {
 "town":"Edinburgh",
-"orgs":1170,
-"skilled":1105,
+"orgs":1167,
+"skilled":1102,
 "b":0
 },
 {
 "town":"Leeds",
-"orgs":1079,
-"skilled":1035,
+"orgs":1077,
+"skilled":1033,
 "b":0
 },
 {
 "town":"Nottingham",
-"orgs":1047,
-"skilled":999,
+"orgs":1046,
+"skilled":998,
 "b":4
 },
 {
 "town":"Ilford",
-"orgs":940,
-"skilled":923,
+"orgs":939,
+"skilled":922,
 "b":0
 },
 {
@@ -185,38 +185,38 @@
 },
 {
 "town":"Cambridge",
-"orgs":827,
-"skilled":797,
+"orgs":825,
+"skilled":795,
 "b":0
 },
 {
 "town":"Harrow",
-"orgs":806,
-"skilled":788,
+"orgs":805,
+"skilled":787,
 "b":0
 },
 {
 "town":"Liverpool",
-"orgs":743,
-"skilled":714,
+"orgs":744,
+"skilled":715,
 "b":0
 },
 {
 "town":"Bradford",
-"orgs":733,
-"skilled":699,
+"orgs":734,
+"skilled":700,
 "b":1
 },
 {
 "town":"Luton",
-"orgs":714,
-"skilled":693,
+"orgs":715,
+"skilled":694,
 "b":2
 },
 {
 "town":"Sheffield",
-"orgs":694,
-"skilled":656,
+"orgs":693,
+"skilled":655,
 "b":0
 },
 {
@@ -227,14 +227,14 @@
 },
 {
 "town":"Cardiff",
-"orgs":617,
-"skilled":585,
+"orgs":615,
+"skilled":583,
 "b":1
 },
 {
 "town":"Bolton",
-"orgs":593,
-"skilled":560,
+"orgs":592,
+"skilled":559,
 "b":1
 },
 {
@@ -245,14 +245,14 @@
 },
 {
 "town":"Belfast",
-"orgs":532,
-"skilled":477,
+"orgs":536,
+"skilled":480,
 "b":1
 },
 {
 "town":"Croydon",
-"orgs":527,
-"skilled":503,
+"orgs":526,
+"skilled":502,
 "b":1
 },
 {
@@ -264,13 +264,13 @@
 {
 "town":"Northampton",
 "orgs":511,
-"skilled":496,
+"skilled":495,
 "b":0
 },
 {
 "town":"Aberdeen",
-"orgs":492,
-"skilled":473,
+"orgs":493,
+"skilled":474,
 "b":1
 },
 {
@@ -287,8 +287,8 @@
 },
 {
 "town":"Hounslow",
-"orgs":482,
-"skilled":472,
+"orgs":481,
+"skilled":471,
 "b":0
 },
 {
@@ -299,8 +299,8 @@
 },
 {
 "town":"Romford",
-"orgs":442,
-"skilled":427,
+"orgs":441,
+"skilled":426,
 "b":0
 },
 {
@@ -310,16 +310,16 @@
 "b":1
 },
 {
-"town":"Wembley",
-"orgs":417,
-"skilled":408,
-"b":0
-},
-{
 "town":"Hayes",
 "orgs":416,
 "skilled":410,
 "b":1
+},
+{
+"town":"Wembley",
+"orgs":416,
+"skilled":407,
+"b":0
 },
 {
 "town":"Peterborough",
@@ -334,9 +334,9 @@
 "b":0
 },
 {
-"town":"Brighton",
+"town":"Kent",
 "orgs":393,
-"skilled":376,
+"skilled":380,
 "b":0
 }
 ]
