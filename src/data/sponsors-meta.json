@@ -1,10 +1,10 @@
 {
 "source":"https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers",
-"file":"https://assets.publishing.service.gov.uk/media/6b2b8d6dced9b24e634cd3d4/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-23.csv",
+"file":"https://assets.publishing.service.gov.uk/media/6b2ce5edcca583e1904cd448/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-24.csv",
 "licence":"Open Government Licence v3.0",
-"date":"2026-12-23",
-"rows":142507,
-"organisations":127258,
+"date":"2026-12-24",
+"rows":142521,
+"organisations":127274,
 "routes":[
 "Skilled Worker",
 "Tier 2 Ministers of Religion",
@@ -37,10 +37,10 @@
 "Temporary Worker (A (Premium))"
 ],
 "byRoute":{
-"Skilled Worker":122648,
+"Skilled Worker":122662,
 "Tier 2 Ministers of Religion":1950,
-"Global Business Mobility: UK Expansion Worker":421,
-"Creative Worker":1567,
+"Global Business Mobility: UK Expansion Worker":422,
+"Creative Worker":1566,
 "Global Business Mobility: Senior or Specialist Worker":10368,
 "International Agreement":133,
 "Charity Worker":1511,
@@ -57,18 +57,18 @@
 "Tier 2 General":5
 },
 "byRating":{
-"Worker (A rating)":136713,
-"Temporary Worker (A rating)":5556,
-"Worker (UK Expansion Worker: Provisional )":89,
-"Worker (B rating)":140,
+"Worker (A rating)":136728,
+"Temporary Worker (A rating)":5555,
+"Worker (UK Expansion Worker: Provisional )":90,
+"Worker (B rating)":139,
 "Temporary Worker (B rating)":2,
 "Worker (A (SME+))":1,
 "Temporary Worker (A (SME+))":1,
 "Worker (A (Premium))":4,
 "Temporary Worker (A (Premium))":1
 },
-"skilledWorkerOrgs":121966,
-"bRatedOrgs":142,
+"skilledWorkerOrgs":121981,
+"bRatedOrgs":141,
 "shards":[
 "0",
 "a",
@@ -101,26 +101,26 @@
 "topTowns":[
 {
 "town":"London",
-"orgs":36628,
-"skilled":35293,
+"orgs":36630,
+"skilled":35294,
 "b":18
 },
 {
 "town":"Birmingham",
-"orgs":3075,
-"skilled":2948,
+"orgs":3079,
+"skilled":2952,
 "b":3
 },
 {
 "town":"Manchester",
-"orgs":2871,
-"skilled":2755,
+"orgs":2873,
+"skilled":2757,
 "b":3
 },
 {
 "town":"Leicester",
-"orgs":1407,
-"skilled":1362,
+"orgs":1408,
+"skilled":1363,
 "b":2
 },
 {
@@ -131,14 +131,14 @@
 },
 {
 "town":"Bristol",
-"orgs":1288,
-"skilled":1225,
+"orgs":1287,
+"skilled":1224,
 "b":0
 },
 {
 "town":"Edinburgh",
-"orgs":1166,
-"skilled":1101,
+"orgs":1165,
+"skilled":1100,
 "b":0
 },
 {
@@ -149,8 +149,8 @@
 },
 {
 "town":"Nottingham",
-"orgs":1047,
-"skilled":999,
+"orgs":1048,
+"skilled":1000,
 "b":4
 },
 {
@@ -173,8 +173,8 @@
 },
 {
 "town":"Slough",
-"orgs":856,
-"skilled":837,
+"orgs":857,
+"skilled":838,
 "b":3
 },
 {
@@ -221,8 +221,8 @@
 },
 {
 "town":"Oxford",
-"orgs":618,
-"skilled":592,
+"orgs":617,
+"skilled":591,
 "b":1
 },
 {
@@ -239,8 +239,8 @@
 },
 {
 "town":"Southampton",
-"orgs":574,
-"skilled":545,
+"orgs":573,
+"skilled":544,
 "b":2
 },
 {
@@ -251,8 +251,8 @@
 },
 {
 "town":"Croydon",
-"orgs":526,
-"skilled":502,
+"orgs":527,
+"skilled":503,
 "b":1
 },
 {
@@ -263,14 +263,14 @@
 },
 {
 "town":"Northampton",
-"orgs":513,
-"skilled":497,
+"orgs":512,
+"skilled":496,
 "b":0
 },
 {
 "town":"Aberdeen",
-"orgs":492,
-"skilled":473,
+"orgs":493,
+"skilled":474,
 "b":1
 },
 {
@@ -281,8 +281,8 @@
 },
 {
 "town":"Wolverhampton",
-"orgs":489,
-"skilled":465,
+"orgs":487,
+"skilled":463,
 "b":1
 },
 {
@@ -293,7 +293,7 @@
 },
 {
 "town":"Essex",
-"orgs":452,
+"orgs":453,
 "skilled":444,
 "b":0
 },
@@ -317,8 +317,8 @@
 },
 {
 "town":"Hayes",
-"orgs":415,
-"skilled":409,
+"orgs":416,
+"skilled":410,
 "b":1
 },
 {
