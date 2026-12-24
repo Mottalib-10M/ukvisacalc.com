@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # page dates come from git (scripts/date-maj.mjs)
       - name: Setup Node
         uses: actions/setup-node@v4
         with:

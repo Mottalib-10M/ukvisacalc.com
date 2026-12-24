@@ -6,7 +6,7 @@ const o = K.occ('2237');
 const NATIONS = ['England', 'Scotland', 'Wales', 'Northern Ireland'] as const;
 const rate = (band: string, n: (typeof NATIONS)[number]) => K.payOptions(o, n).find((r) => r.label === band)!.rate;
 const b5 = rate('Band 5', 'England');
-const part = K.checkSkilledWorker({ code: '2237', salary: 0, hours: 30, situation: 'standard', nation: 'England', payRate: b5 }).required;
+const part = (b5 * 30) / 37.5; // pro-rata alone: the floor is compared in the text
 const fam = K.visaCost({ route: 'health-and-care', where: 'outside', months: 36, partner: true, children: 1 });
 const famSw = K.visaCost({ route: 'skilled-worker', where: 'outside', months: 36, partner: true, children: 1 });
 const NURSING = ['2231', '2232', '2233', '2234', '2235', '2236', '2237'].map((c) => K.occ(c));
@@ -27,7 +27,7 @@ export default definePage({
 <h2>Verdict for code 2237</h2>
 <p>Code 2237 is eligible from abroad and from inside the country, with no shortage list involved: it is in ${o.table}, it is not a medium skilled code, and it is not on the Immigration Salary List. The going rate is the band, so two posts in the same code can face different thresholds: if one is graded Band 5 and another Band 7, both are 2237 jobs, but the second needs the Band 7 rate. Its example titles are ${K.listOf(o.examples.map((e) => e.toLowerCase()))}.</p>
 ${h.table(['Band', ...NATIONS], ['Band 5', 'Band 6', 'Band 7'].map((b) => [b, ...NATIONS.map((n) => K.gbp(rate(b, n)))]), 'Going rates for nursing jobs on Agenda for Change, full time (37.5 hours), Appendix Skilled Occupations Table 4.', ['l', 'r', 'r', 'r', 'r'])}
-<p>The rate is pro-rated for part-time hours. A Band 5 post in England at 30 hours needs ${K.gbp(part)}, which is above the ${K.gbp(S.healthEducation.floor)} floor, so the band remains the test. Unsocial-hours enhancements and overtime do not count towards it; only guaranteed basic pay does.</p>
+<p>The rate is pro-rated for part-time hours. A Band 5 post in England at 30 hours works out at ${K.gbp(part)} pro rata, which is ${part < S.healthEducation.floor ? `below the ${K.gbp(S.healthEducation.floor)} floor, so the post must pay at least ${K.gbp(S.healthEducation.floor)}` : `above the ${K.gbp(S.healthEducation.floor)} floor, so the band remains the test`}. Unsocial-hours enhancements and overtime do not count towards it; only guaranteed basic pay does.</p>
 <h2>Which nursing code the employer chooses</h2>
 <p>Seven nursing codes share the same rules and the same Agenda for Change rates. The employer must pick the one that matches the duties; 2237 is the general code for ward and staff nurses when no specialist code fits better.</p>
 ${h.table(['Code', 'Occupation', 'Example titles'], NURSING.map((x) => [x.code, x.title, x.examples.slice(0, 3).join(', ')]), 'Nursing occupation codes in Table 3 of Appendix Skilled Occupations, all eligible for the Health and Care Worker visa.', ['l', 'l', 'l'])}
